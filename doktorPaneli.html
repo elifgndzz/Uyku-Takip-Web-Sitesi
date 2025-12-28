@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Doktor Paneli</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="sidebar">
+  <span id="hosgeldin" class="fs-4 d-block mb-3">Hoşgeldin 👩‍⚕️</span>
+
+  <ul class="nav nav-pills flex-column mb-auto">
+    <li class="nav-item">
+      <a href="#" class="nav-link active" data-page="anasayfa">
+        <i class="bi bi-house"></i> Anasayfa
+      </a>
+    </li>
+
+    <li>
+      <a href="#" class="nav-link" data-page="hastalar">
+        <i class="bi bi-people"></i> Hastalar
+      </a>
+    </li>
+
+    <li>
+      <a href="#" class="nav-link" data-page="yorumlar">
+        <i class="bi bi-chat-left-text"></i> Doktor Yorumları
+      </a>
+    </li>
+  </ul>
+
+  <hr>
+
+  <a href="#" id="logoutBtn" class="nav-link text-danger">
+    <i class="bi bi-box-arrow-right"></i> Çıkış
+  </a>
+</nav>
+
+<main id="content">
+
+  <!-- Anasayfa -->
+  <section id="anasayfa" class="page active">
+    <h1>Doktor Paneli</h1>
+    <div class="kutu">
+      <strong>Bugün:</strong>
+      <p>Hasta uyku raporlarını inceleyebilirsiniz.</p>
+    </div>
+  </section>
+
+  <!-- Hastalar -->
+  <div id="hastalar" class="page">
+    <h1>Hastalar</h1>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Ad Soyad</th>
+          <th>E-posta</th>
+          <th>İşlem</th>
+        </tr>
+      </thead>
+      <tbody id="hastaListe"></tbody>
+    </table>
+  </div>
+
+  <!-- Doktor Yorumları -->
+  <div id="yorumlar" class="page">
+    <h1>Hasta Yorumu Ekle</h1>
+
+    <select id="hastaSec" class="form-select mb-2"></select>
+    <textarea id="yorumMetni" class="form-control mb-2" placeholder="Yorum yaz..."></textarea>
+    <button id="yorumEkleBtn" class="btn btn-primary">Yorumu Kaydet</button>
+  </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="doktorPaneli.js"></script>
+</body>
+</html>

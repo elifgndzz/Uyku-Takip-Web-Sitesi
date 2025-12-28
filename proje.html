@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uyku Takip Web Sitesi</title>
+    <style>
+        /* GENEL YAZI STİLİ */
+        p {
+            font-size: 15px;
+        }
+
+        /* BLOG BUTON */
+        button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: #296bcf;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* RESPONSIVE DESTEK */
+        @media (max-width: 768px) {
+            #hakkimda div {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+
+        body {
+            background-color: #130e3f;
+            font-family: Arial, sans-serif;
+            color: #fff;
+            margin: 0;
+            overflow-x: hidden;
+            /* Taşan içerikleri gizliyor */
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 0;
+            /* Üstten ve alttan boşluk bırakır */
+        }
+
+        .menu-liste {
+            display: flex;
+            border: 1px solid white;
+            /* Beyaz çerçeve ekledim.*/
+            border-radius: 20px;
+            /* radius:yuvarlak yapmak için*/
+            list-style: none;
+            /*liste işaretini kaldır.*/
+            padding: 0;
+            margin: 0;
+            overflow: hidden;
+            /* Taşan menü öğelerini gizler */
+        }
+
+        .menu-liste li a {
+            color: white;
+            text-decoration: none;
+            /*altı çizmeyi kaldır*/
+            padding: 12px 25px;
+            font-size: 17px;
+            display: block;
+            /*boyut ve hizalama*/
+        }
+
+        .menu-liste li a:hover {
+            background-color: white;
+            color: #05093D;
+        }
+
+        .giris-butonu {
+            text-decoration: none;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 18px;
+            background: linear-gradient(90deg, #6A5ACD, #FF69B4, #90B6EF);
+            /*renk karışımı buton rengi */
+            margin-left: 50px;
+        }
+
+        .giris-butonu:hover {
+            opacity: 0.9;
+            /*opaklığı azalttım.*/
+            transform: translateY(-2px);
+            /*yukarıya hareket etme*/
+        }
+
+        main {
+            width: 95%;
+            max-width: 1200px;
+            margin: 50px auto;
+            overflow-x: hidden;
+            /* Taşan içerikleri gizler */
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            /* Yazı rengi yarı saydam beyaz */
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <ul class="menu-liste">
+                <li><a href="#">Hakkında</a></li>
+                <li><a href="#">Daha Fazla Özellik</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+            <a href="giris_yap.html" class="giris-butonu">Giriş Yap</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hakkimda"></section>
+        <section id="ozellikler"></section>
+        <section id="blog"></section>
+    </main>
+
+    <footer>
+        <p>Uyku Takip Web Sitesi &copy; 2025</p>
+        <p>Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script src="proje.js"></script>
+</body>
+
+</html>

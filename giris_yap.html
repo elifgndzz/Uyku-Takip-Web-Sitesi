@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uyku Takip Giriş Ekranı</title>
+  <style>
+    /* TEMEL DEĞİŞKENLER */
+    :root {
+      --bg: #0d203b;
+      /* Genel sayfa arka plan rengi */
+      --white: #fff;
+      --doktor: #00ffcc;
+      --normal: #ff00ff;
+      /* Normal buton rengi */
+      --form-bg: linear-gradient(145deg, #0a0f2a, #1a2b50);
+      /* Form arka plan gradyanı */
+    }
+
+    /*HTML ve Body*/
+    html,
+    body {
+      margin: 0;
+      /* Varsayılan iç ve dış boşlukları kaldır */
+      padding: 0;
+      height: 100%;
+      /* Sayfanın tamamını kapla */
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      /* Yazı rengi */
+      display: flex;
+      /* Flex ile hizalama */
+      flex-direction: column;
+      align-items: center;
+      /* Yatayda ortala */
+      justify-content: flex-start;
+      /* Dikeyde yukarıdan başlat */
+      overflow: hidden;
+      /* Taşan içerikleri gizle */
+    }
+
+    main {
+      flex: 3;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      /* İçerikleri yatayda ortala */
+      align-items: center;
+      /* İçerikleri dikeyde ortala */
+      padding: 30px 0;
+    }
+
+    .form-container {
+      width: 90%;
+      /*genişlik */
+      max-width: 400px;
+      /* Maksimum genişlik */
+      background: var(--form-bg);
+      /* Arka plan gradyanı */
+      border: outset;
+      /*kenarlık */
+      border-radius: 14px;
+      /* Köşeleri yuvarla */
+      padding: 28px;
+      /* İç boşluk */
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      /* Form öğeleri arası boşluk */
+
+    }
+
+    .mode-buttons {
+      display: flex;
+      gap: 12px;
+      /* Butonlar arası boşluk */
+      margin-bottom: 16px;
+    }
+
+    /* Genel buton stili */
+    .mode-buttons button {
+      flex: 1;
+      /* Butonlar eşit genişlik */
+      padding: 12px;
+      border: 2px solid var(--white);
+      /* Varsayılan çerçeve rengi */
+      border-radius: 10px;
+      /* Köşe yuvarlama */
+      font-weight: 700;
+      background: transparent;
+      /* Başlangıçta arka plan şeffaf */
+      color: var(--white);
+      /* Yazı rengi */
+    }
+
+    /* Form Başlığı */
+    .form-title {
+      text-align: center;
+      font-size: 1.5em;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+
+    /*İnput Alanları */
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 2px solid var(--white);
+      background: transparent;
+      color: var(--white);
+      margin-top: 8px;
+      box-sizing: border-box;
+      /* Padding + border toplam genişlik */
+    }
+
+    .main-button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      color: var(--white);
+      cursor: pointer;
+      background: linear-gradient(90deg, #FF69B4, #6A5ACD, #90B6EF);
+      transition: all 0.3s;
+    }
+
+    /* Hover efekti: Buton üzerine gelince parlaklaşır */
+    .main-button:hover {
+      filter: brightness(1.2);
+    }
+  </style>
+</head>
+
+<body>
+
+  <main>
+    <section class="form-container">
+
+      <!-- Mod Butonları -->
+      <div class="mode-buttons">
+        <button id="btnPersonel" class="personel-btn" onclick="setMode('personel')">Doktor Girişi</button>
+        <button id="btnNormal" class="normal-btn" onclick="setMode('normal')">Kullanıcı Girişi</button>
+      </div>
+
+      <!-- Doktor Formu -->
+      <form id="formPersonel" style="display:none">
+        <h3 class="form-title">Doktor Girişi</h3>
+        <input type="email" id="pEmail" placeholder="Kurumsal E-posta" required>
+        <input type="password" id="pPassword" placeholder="Şifre" required>
+        <button type="submit" class="main-button" id="pSubmitBtn">Giriş Yap</button>
+      </form>
+
+      <!-- Normal Kullanıcı Formu -->
+      <form id="formNormal" style="display:none">
+        <h3 class="form-title">Kullanıcı Girişi</h3>
+        <input type="email" id="nEmail" placeholder="E-posta" required>
+        <input type="password" id="nPassword" placeholder="Şifre" required>
+        <button type="button" class="main-button" id="nSubmitBtn">Giriş Yap</button>
+      </form>
+
+      <div id="messageBox"></div>
+    </section>
+  </main>
+  <template id="messageTemplate">
+    <div class="msg"></div>
+  </template>
+  <script>
+
+    // Başlangıç modu
+    let currentMode = "personel"; //başlangıçta hangi mod aktif
+
+    const formP = document.getElementById('formPersonel');
+    const formN = document.getElementById('formNormal');
+    const msg = document.getElementById('messageBox');
+
+    function setMode(mode) {  //mod değiştirme fonk.
+      currentMode = mode;    //güncelle
+      formP.style.display = formN.style.display = 'none';    //formları gizle
+      (mode === 'personel' ? formP : formN).style.display = 'block';
+    }
+
+    // Kullanıcı verileri (LocalStorage yerine sabit)
+    const users = [
+      { email: "kubilay.elif@gmail.com", sifre: "kubilay4000" },
+      { email: "ayse.yildirim@gmail.com", sifre: "Ayse2024" },
+      { email: "cisem.yasar@gmail.com", sifre: "cisem123" } // doktor
+    ];
+
+    function showMessage(text) { //uyarı mesajı
+      msg.textContent = text;
+      msg.style.display = 'block';
+      setTimeout(() => { msg.style.display = 'none'; }, 4000); //4 saniye sonra gizle
+    }
+
+    // Giriş işlemleri
+    function handleAuth(mode) {
+      let email, password;
+
+      if (mode === 'personel') {
+        email = document.getElementById('pEmail').value.trim();
+        password = document.getElementById('pPassword').value.trim();
+      } else {
+        email = document.getElementById('nEmail').value.trim();
+        password = document.getElementById('nPassword').value.trim();
+      }
+
+      // REGEX KONTROLÜ
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        showMessage("❌ Lütfen geçerli bir e-posta giriniz!");
+        return;
+      }
+      if (mode === 'personel') {
+        if (email === "cisem.yasar@gmail.com" && password === "cisem123") {
+          localStorage.setItem("currentUser", email);
+          showMessage("✅ Doktor girişi başarılı!.Yönlendiriliyorsunuz");
+          setTimeout(() => location.href = "doktorPaneli.html", 1000); //1 saniye sonra doktor paneline yönlendir
+        } else {
+          showMessage("❌ Sadece Çisem doktor paneline girebilir!");
+        }
+      }
+      else {
+        const validUsers = ["kubilay.elif@gmail.com", "ayse.yildirim@gmail.com"];
+        const match = users.some(u =>
+          u.email === email &&       //girilen mail doğru mu
+          u.sifre === password &&
+          validUsers.includes(u.email)   //kullanıcı validusers listesinde var mı kontrolü
+        );
+
+        if (match) {
+          localStorage.setItem("currentUser", email);
+          showMessage("✅ Kullanıcı girişi başarılı!");
+          setTimeout(() => location.href = "kullaniciPaneli.html", 1000);
+        } else {
+          showMessage("❌ E-posta veya şifre hatalı!");
+        }
+      }
+    }
+    // Event listener
+    document.getElementById('pSubmitBtn').addEventListener('click', () => handleAuth('personel'));
+    document.getElementById('nSubmitBtn').addEventListener('click', () => handleAuth('normal'));
+
+    // Başlangıçta doktor modu
+    setMode('personel');
+
+    formP.addEventListener("submit", function (e) {
+      e.preventDefault();
+      handleAuth("personel");
+    });
+
+    // Çıkış Yapma
+    function logout() {
+      localStorage.removeItem("currentUser"); //aktif kullanıcıyı sil.
+      window.location.href = "giris_yap.html"; //kullanıcıyı tekrar giriş yapa yönlendir.
+    }
+  </script>
+</body>
+
+</html>
